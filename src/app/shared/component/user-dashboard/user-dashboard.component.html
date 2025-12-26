@@ -1,0 +1,28 @@
+<div class="row">
+    <div class="col-12 d-flex justify-content-center align-item-center">
+        <h2 class="">
+            Add User
+            <button mat-mini-fab color="accent" aria-label="Example icon button with a filter list icon" class="addbutton" (click)="openForm()">
+                <mat-icon>add</mat-icon>
+            </button>
+        </h2>
+
+    </div>
+</div>
+
+<div class="row" *ngIf="usersArr.length>0;else noUser">
+    <div class="col-md-4">
+        <ul class="list-group">
+            <li class="list-group-item" *ngFor="let user of usersArr;trackBy:trackById" [routerLink]="user.id">
+                {{user.name|titlecase}}
+            </li>
+        </ul>
+    </div>
+    <div class="col-md-8"></div>
+</div>
+
+<ng-template #noUser>
+<p class="alert alert-secondary">
+<strong>No user found</strong>
+</p>
+</ng-template>

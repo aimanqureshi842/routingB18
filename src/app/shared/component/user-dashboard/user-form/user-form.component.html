@@ -1,0 +1,67 @@
+<form #userForm="ngForm" (ngSubmit)="addUser()">
+    <mat-form-field appearance="fill">
+        <mat-label>Full Name</mat-label>
+        <input matInput type="text" ngModel name="name" required>
+    </mat-form-field>
+<mat-form-field appearance="fill">
+  <mat-label>Description</mat-label>
+  <textarea
+    matInput
+    rows="2"
+    ngModel
+    name="description"
+    maxlength="120"
+    >
+  </textarea>
+</mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" ngModel name="email" required>
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Phone</mat-label>
+        <input matInput type="number" ngModel name="phone" required>
+    </mat-form-field>
+    <div class="row">
+        <div class="col-md-6">
+            <mat-form-field appearance="fill">
+                <mat-label>Gender</mat-label>
+                <mat-select ngModel name="gender" required>
+                    <mat-option value="Female">Female</mat-option>
+                    <mat-option value="Male">Male</mat-option>
+                    <mat-option value="Other">Other</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+        </div>
+        <div class="col-md-6">
+            <mat-form-field appearance="fill" required>
+                <mat-label>Age</mat-label>
+                <input matInput type="number" ngModel name="age">
+            </mat-form-field>
+        </div>
+    </div>
+    <mat-form-field appearance="fill" required>
+        <mat-label>City</mat-label>
+        <input matInput type="text" ngModel name="city">
+    </mat-form-field>
+  <mat-form-field appearance="fill">
+        <mat-label>Joined Date</mat-label>
+        <input matInput type="date" ngModel name="joinedDate">
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+        <mat-label>Profile Image URL</mat-label>
+        <input matInput type="text" ngModel name="profileImage">
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit" [disabled]="userForm.invalid" class="mr-3" *ngIf="!isInEditMode ;else inedit">
+        Save User
+    </button>
+    <ng-template #inedit>
+        <button mat-raised-button color="primary" type="button" [disabled]="userForm.invalid" class="mr-3" (click)="updateUser()">
+        Update User
+    </button>
+    </ng-template>
+    <button mat-button type="button" (click)="cancel()">
+        Cancel
+    </button>
+</form>

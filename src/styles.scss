@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+body {
+  min-height: 100vh;
+  background:
+  linear-gradient(
+      rgba(248, 250, 252, 0.5),
+      rgba(248, 250, 252, 0.5)
+    ),
+    url('https://png.pngtree.com/background/20250128/original/pngtree-subtle-pale-blue-background-with-half-tone-geometric-pattern-vector-and-picture-image_15242432.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.snack-info button.mat-button {
+color: #1976d2 !important;   font-weight:1000;
+// font-weight: 500 !important;
+  font-size:15px !important;
+
+}
